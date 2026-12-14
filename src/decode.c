@@ -1,4 +1,3 @@
-
 #include "decode.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -10,9 +9,6 @@ int decode(
     char *img_path,
     char *out_path
 ) {
-    if (!bitmask || !img_path || !out_path)
-        return 0;
-
     size_t bitmask_len = strlen(bitmask);
 
     if (bitmask_len == 0)
@@ -24,14 +20,15 @@ int decode(
     }
 
     size_t output_size = bits / 8 + (bits % 8 != 0);
+    if (out_path == 0)
+        return 0;
 
-    unsigned char *out = calloc(output_size ? output_size : 1, 1);
+    unsigned char *out = calloc(output_size, 1);
 
     if (!out)
         return 0;
 
     int width, height, n;
-
     unsigned char *data = stbi_load(
         img_path, &width, &height, &n, 0
     );
